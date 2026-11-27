@@ -1,5 +1,6 @@
 package com.github.bricka.adventofcode
 
+import com.github.bricka.adventofcode.solution.Day01Solution
 import com.github.bricka.adventofcode.solution.Solution
 import java.io.File
 
@@ -31,5 +32,8 @@ object Runner {
         }
     }
 
-    private val solutions: Set<Solution> = setOf()
+    private val solutions: Set<Solution> =
+        setOf(
+            Day01Solution(),
+        )
 }

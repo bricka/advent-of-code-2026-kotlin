@@ -20,7 +20,10 @@ repositories {
 
 dependencies {
     // Use JUnit Jupiter for testing.
-    testImplementation(libs.junit.jupiter)
+    // testImplementation(libs.junit.jupiter)
+    val kotestVersion = "6.2.7"
+    testImplementation("io.kotest:kotest-runner-junit5:$kotestVersion")
+    testImplementation("io.kotest:kotest-assertions-core:$kotestVersion")
 
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
