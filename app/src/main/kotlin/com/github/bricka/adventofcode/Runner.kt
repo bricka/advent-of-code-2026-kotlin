@@ -34,5 +34,6 @@ object Runner {
         setOf(
             Day01Solution(),
             Day02Solution(),
+            Day03Solution(),
         )
 }
