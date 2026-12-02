@@ -2,6 +2,7 @@ package com.github.bricka.adventofcode
 
 import com.github.bricka.adventofcode.solution.Day01Solution
 import com.github.bricka.adventofcode.solution.Day02Solution
+import com.github.bricka.adventofcode.solution.Day03Solution
 import com.github.bricka.adventofcode.solution.Solution
 import java.io.File
 
@@ -34,5 +35,6 @@ object Runner {
         setOf(
             Day01Solution(),
             Day02Solution(),
+            Day03Solution(),
         )
 }
