@@ -23,15 +23,12 @@ object Runner {
         println(output)
     }
 
-    private fun findSolutionForDay(day: Int): Solution {
-        val solutionsForDay = solutions.filter { it.day == day }
-        require(solutionsForDay.size <= 1) {
-            "More than one solution for day $day"
+    private fun findSolutionForDay(day: Int): Solution =
+        try {
+            solutions.single { it.day == day }
+        } catch (e: IllegalStateException) {
+            throw IllegalStateException("No unique solution for day $day", e)
         }
-        return requireNotNull(solutionsForDay.singleOrNull()) {
-            "No solution for day $day"
-        }
-    }
 
     private val solutions: Set<Solution> =
         setOf(
