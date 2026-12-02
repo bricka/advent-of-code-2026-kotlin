@@ -1,6 +1,7 @@
 package com.github.bricka.adventofcode
 
 import com.github.bricka.adventofcode.solution.Day01Solution
+import com.github.bricka.adventofcode.solution.Day02Solution
 import com.github.bricka.adventofcode.solution.Solution
 import java.io.File
 
@@ -27,7 +28,7 @@ object Runner {
         require(solutionsForDay.size <= 1) {
             "More than one solution for day $day"
         }
-        return requireNotNull(solutions.singleOrNull()) {
+        return requireNotNull(solutionsForDay.singleOrNull()) {
             "No solution for day $day"
         }
     }
@@ -35,5 +36,6 @@ object Runner {
     private val solutions: Set<Solution> =
         setOf(
             Day01Solution(),
+            Day02Solution(),
         )
 }
