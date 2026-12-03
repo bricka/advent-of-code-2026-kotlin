@@ -131,4 +131,114 @@ class Day03SolutionTest :
                 Day03Solution().part1(input) shouldBe "30"
             }
         }
+
+        context("Part 2") {
+            context("one square") {
+                test("axis-aligned square") {
+                    val input =
+                        """
+                        #...#
+                        .....
+                        .....
+                        .....
+                        #...#
+                        """.trimIndent()
+                    Day03Solution().part2(input) shouldBe "1"
+                }
+
+                test("tilted square") {
+                    val input =
+                        """
+                        .#...
+                        ....#
+                        .....
+                        #....
+                        ...#.
+                        """.trimIndent()
+                    Day03Solution().part2(input) shouldBe "1"
+                }
+
+                test("diamond") {
+                    val input =
+                        """
+                        ..#..
+                        .....
+                        #...#
+                        .....
+                        ..#..
+                        """.trimIndent()
+                    Day03Solution().part2(input) shouldBe "1"
+                }
+
+                test("large tilted square") {
+                    val input =
+                        """
+                        ....#..
+                        .......
+                        #......
+                        .......
+                        ......#
+                        .......
+                        ..#....
+                        """.trimIndent()
+                    Day03Solution().part2(input) shouldBe "1"
+                }
+            }
+
+            context("six squares") {
+                test("axis-aligned lattice") {
+                    val input =
+                        """
+                        #..#..#
+                        .......
+                        .......
+                        #..#..#
+                        .......
+                        .......
+                        #..#..#
+                        """.trimIndent()
+                    Day03Solution().part2(input) shouldBe "6"
+                }
+
+                test("tilted lattice") {
+                    val input =
+                        """
+                        ..#....
+                        ....#..
+                        .#....#
+                        ...#...
+                        #....#.
+                        ..#....
+                        ....#..
+                        """.trimIndent()
+                    Day03Solution().part2(input) shouldBe "6"
+                }
+            }
+
+            test("noisy grid") {
+                val input =
+                    """
+                    #.###
+                    .##.#
+                    ##.##
+                    .#.#.
+                    .##.#
+                    """.trimIndent()
+                Day03Solution().part2(input) shouldBe "5"
+            }
+
+            test("all trees") {
+                val input =
+                    """
+                    #######
+                    #######
+                    #######
+                    #######
+                    #######
+                    #######
+                    #######
+                    """.trimIndent()
+                Day03Solution().part2(input) shouldBe "196"
+            }
+        }
     })
