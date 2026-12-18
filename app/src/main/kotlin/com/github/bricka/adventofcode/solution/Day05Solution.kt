@@ -2,6 +2,7 @@ package com.github.bricka.adventofcode.solution
 
 import com.github.bricka.adventofcode.Grid
 import com.github.bricka.adventofcode.Point
+import com.github.bricka.adventofcode.RegexUtil
 import java.math.BigInteger
 
 class Day05Solution : Solution {
@@ -56,10 +57,8 @@ class Day05Solution : Solution {
         input
             .trim()
             .split(" ")
-            .map { s ->
-                PARSER_HANDLERS.firstNotNullOfOrNull { (regex, handler) ->
-                    regex.matchEntire(s)?.let(handler)
-                } ?: error("No parser matches $s")
+            .map {
+                RegexUtil.tryParserHandlers(it, PARSER_HANDLERS) ?: error("No parser matches $it")
             }.toSet()
 
     sealed class Action {

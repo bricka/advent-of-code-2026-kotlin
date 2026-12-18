@@ -1,14 +1,5 @@
 package com.github.bricka.adventofcode
 
-data class Point(
-    val x: Int,
-    val y: Int,
-) {
-    fun isAfter(other: Point): Boolean = this.y > other.y || (this.y == other.y && this.x > other.x)
-
-    operator fun plus(vector: Pair<Int, Int>): Point = Point(this.x + vector.first, this.y + vector.second)
-}
-
 class Grid<T : Any>(
     private val rows: List<List<T>>,
 ) {
