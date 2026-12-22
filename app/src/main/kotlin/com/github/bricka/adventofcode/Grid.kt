@@ -24,6 +24,20 @@ class Grid<T : Any>(
                 row.mapIndexed { x, elem -> Pair(Point(x, y), elem) }
             }
 
+    fun set(
+        point: Point,
+        item: T,
+    ): Grid<T> {
+        val newRows = this.rows.map { it.toMutableList() }
+        newRows[point.y][point.x] = item
+        return Grid(newRows)
+    }
+
+    fun display(displayElement: (T) -> String): String =
+        this
+            .mapEntries { _, e -> displayElement(e) }
+            .joinToString("\n") { it.joinToString("") }
+
     companion object {
         fun <T : Any> fromString(
             input: String,

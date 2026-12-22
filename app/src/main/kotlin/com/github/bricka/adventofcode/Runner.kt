@@ -6,6 +6,7 @@ import com.github.bricka.adventofcode.solution.Day03Solution
 import com.github.bricka.adventofcode.solution.Day05Solution
 import com.github.bricka.adventofcode.solution.Day07Solution
 import com.github.bricka.adventofcode.solution.Day08Solution
+import com.github.bricka.adventofcode.solution.Day09Solution
 import com.github.bricka.adventofcode.solution.Solution
 import java.io.File
 
@@ -28,11 +29,8 @@ object Runner {
     }
 
     private fun findSolutionForDay(day: Int): Solution =
-        try {
-            solutions.single { it.day == day }
-        } catch (e: IllegalStateException) {
-            throw IllegalStateException("No unique solution for day $day", e)
-        }
+        solutions.singleOrNull { it.day == day }
+            ?: error("No single solution for day $day")
 
     private val solutions: Set<Solution> =
         setOf(
@@ -42,5 +40,6 @@ object Runner {
             Day05Solution(),
             Day07Solution(),
             Day08Solution(),
+            Day09Solution(),
         )
 }
