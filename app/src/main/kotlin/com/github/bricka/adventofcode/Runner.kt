@@ -7,6 +7,7 @@ import com.github.bricka.adventofcode.solution.Day05Solution
 import com.github.bricka.adventofcode.solution.Day07Solution
 import com.github.bricka.adventofcode.solution.Day08Solution
 import com.github.bricka.adventofcode.solution.Day09Solution
+import com.github.bricka.adventofcode.solution.Day10Solution
 import com.github.bricka.adventofcode.solution.Solution
 import java.io.File
 
@@ -41,5 +42,6 @@ object Runner {
             Day07Solution(),
             Day08Solution(),
             Day09Solution(),
+            Day10Solution(),
         )
 }
